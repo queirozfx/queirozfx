@@ -20,42 +20,57 @@
     <canvas id="background_canvas"></canvas>
     <header>
       <span>&lt;queirozfx</span>
-      <div>
+      <div class="mobile">
         <button id="dropdown_button">
           <span class="material-symbols-outlined">more_horiz</span>
         </button>
         <div class="menu">
           <ul>
             <li>
-              <a href="#">
+              <a href="#about-me">
                 <span class="icon material-symbols-outlined">person</span>
                 <span class="topic">Sobre</span>
               </a>
             </li>
             <li>
-              <a href="#">
+              <a href="#habilities">
                 <span class="icon material-symbols-outlined">code</span>
                 <span class="topic">Habilidades</span>
               </a>
             </li>
             <li>
-              <a href="#">
+              <a href="#projects">
                 <span class="icon material-symbols-outlined">construction</span>
                 <span class="topic">Projetos</span>
-              </a>
-            </li>
-            <li>
-              <a href="#">
-                <span class="icon material-symbols-outlined">send</span>
-                <span class="topic">Contato</span>
               </a>
             </li>
           </ul>
         </div>
       </div>
+      <div class="desktop">
+        <nav>
+          <ul>
+            <li>
+              <a href="#about-me">
+                <span class="topic">Sobre</span>
+              </a>
+            </li>
+            <li>
+              <a href="#habilities">
+                <span class="topic">Habilidades</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projects">
+                <span class="topic">Projetos</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </header>
     <main>
-      <section class="introduction">
+      <section id="introduction">
         <img src="src/assets/images/me.jpg" />
         <h1 class="greeting">Olá, sou <span class="name"></span></h1>
         <div class="buttons">
@@ -73,7 +88,7 @@
           </a>
         </div>
       </section>
-      <section class="about-me">
+      <section id="about-me">
         <h2>Sobre Mim</h2>
         <p>
           Sou Emanuel Queiroz, Técnico em Informática pelo
@@ -88,7 +103,7 @@
           melhorar!
         </p>
       </section>
-      <section class="habilities">
+      <section id="habilities">
         <h2>Minhas habilidades</h2>
         <div class="cards">
           <div class="box">
@@ -119,20 +134,15 @@
           </div>
         </div>
       </section>
-      <section class="projects">
+      <section id="projects">
         <h2>Meus projetos</h2>
         <div class="container">
           <div class="box">
             <img src="" alt="" />
-            <h3></h3>
-          </div>
-          <div class="box">
-            <img src="" alt="" />
-            <h3></h3>
-          </div>
-          <div class="box">
-            <img src="" alt="" />
-            <h3></h3>
+            <h3>
+              <a href="https://github.com/queirozfx/queirozfx">Portfolio</a>
+            </h3>
+            <p>Meu portfólio profissional, desenvolvido em HTML5, CSS3 e JS</p>
           </div>
         </div>
       </section>
