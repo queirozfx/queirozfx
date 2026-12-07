@@ -58,8 +58,8 @@ header {
   z-index: 3;
 }
 header > span {
-  font-size: 1.25rem;
-  font-weight: 500;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 header > div {
   position: relative;
@@ -284,6 +284,9 @@ main #introduction {
   overflow: hidden;
   filter: grayscale() blur(1.25px);
   transition: 0.25s;
+  @media (min-width: 1024px) {
+    max-width: 250px;
+  }
 }
 #projects .box:hover {
   transform: scale(1.05);
