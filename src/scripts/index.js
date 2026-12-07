@@ -53,5 +53,5 @@ function typingEffect(element, text, index = 0) {
   }
 }
 
-const name = document.querySelector("main .introduction .greeting .name");
+const name = document.querySelector("main #introduction .greeting .name");
 typingEffect(name, "Emanuel Queiroz");
