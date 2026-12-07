@@ -1,0 +1,268 @@
+:root {
+  /* Colors */
+  --accent: #1f51ff;
+  --text: #f0f8ff;
+}
+* {
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: "googlesans";
+  src: url("../assets/fonts/GoogleSans.ttf");
+}
+body {
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  background-color: #020202;
+  font-family: "googlesans";
+  width: 100%;
+  min-height: 100dvh;
+  background-size: cover;
+  color: var(--text);
+  padding: 0.5rem;
+  @media (min-width: 758px) {
+    align-items: center;
+  }
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.125;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  z-index: 1;
+}
+#background_canvas {
+  background: transparent;
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  filter: blur(0.01rem);
+}
+header {
+  display: flex;
+  position: fixed;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #010101;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-bottom: 1.5px solid var(--accent);
+  padding: 1.5rem;
+  height: 4.5rem;
+  z-index: 3;
+}
+header > span {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+header > div {
+  position: relative;
+}
+header > div button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  background-color: color-mix(in srgb, #101010, transparent 30%);
+  height: 2.5rem;
+  width: 2.5rem;
+}
+header > div > .menu {
+  border-radius: 15px;
+  background-color: color-mix(in srgb, #101010, transparent 40%);
+  right: 0;
+  backdrop-filter: blur(1rem);
+  padding: 1.5rem;
+  top: calc(100% + 15px);
+  position: absolute;
+  display: none;
+  width: 12rem;
+  z-index: 4;
+  animation: fadeIn 0.15s ease-in;
+}
+header .menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+header .menu a {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+header .menu.open {
+  display: block;
+}
+main {
+  margin-top: 8rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+}
+main > section {
+  padding: 0.5rem;
+  max-width: 700px;
+}
+main .introduction {
+  display: flex;
+  min-height: calc(100dvh - 15rem);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  animation: fadeWithYmove 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  @media (min-width: 758px) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    grid-template-areas:
+      "img greeting"
+      "img buttons";
+  }
+}
+.introduction > img {
+  border-radius: 100%;
+  height: 12.5rem;
+  width: 12.5rem;
+  flex-shrink: 0;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(black, black) padding-box,
+    linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--accent), #101010 60%),
+        var(--accent)
+      )
+      border-box;
+  box-shadow: color-mix(in srgb, var(--accent) 60%, transparent) 0px 0px 100px
+    2.5px;
+  @media (min-width: 758px) {
+    grid-area: img;
+    height: 15rem;
+    width: 15rem;
+  }
+}
+.introduction > .greeting {
+  margin-top: 1.75rem;
+  font-size: clamp(2.5rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  font-weight: 500;
+  max-width: 700px;
+  text-align: center;
+  text-wrap: balance;
+  @media (min-width: 758px) {
+    grid-area: greeting;
+    text-align: left;
+    margin-top: 0;
+    margin-left: 1.25rem;
+  }
+}
+.introduction > .buttons {
+  display: flex;
+  gap: 5px;
+  @media (min-width: 758px) {
+    grid-area: buttons;
+    margin-left: 1.25rem;
+  }
+}
+.buttons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  width: auto;
+  border-radius: 50px;
+  padding: 0.75rem;
+}
+.buttons .github {
+  background-color: #151515;
+}
+.buttons .linkedin {
+  background-color: #0077b5;
+}
+.buttons .instagram {
+  background: linear-gradient(140deg, #833aba, #fd1d1d, #f77737, #ffdc80);
+}
+.buttons a > i {
+  font-size: 1.25rem;
+}
+.buttons a > span {
+  font-weight: 500;
+}
+.greeting > .name {
+  font-size: inherit;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.about-me,
+.habilities,
+.projects {
+  margin-top: 8rem;
+  h2 {
+    color: inherit;
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+}
+.about-me p {
+  padding-left: 1.25rem;
+  border-left: solid 2px var(--accent);
+}
+.habilities > .cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr 1fr;
+  @media (min-width: 758px) {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+}
+.habilities > .cards > .box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: color-mix(in srgb, #101010, transparent 40%);
+  width: 8rem;
+  padding: 1.5rem;
+  height: 8rem;
+  border-radius: 25px;
+  backdrop-filter: blur(1rem);
+  transition: 0.15s ease-in;
+}
+.habilities .box:hover {
+  box-shadow: rgba(31, 81, 255, 0.15) 0px 0px 50px;
+}
+.habilities .box > img {
+  height: 4rem;
+  width: 4rem;
+}
+.habilities .box > span {
+  font-weight: 500;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeWithYmove {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
