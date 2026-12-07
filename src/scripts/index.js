@@ -1,7 +1,7 @@
 const canvas = document.getElementById("background_canvas");
 const pen = canvas.getContext("2d");
 canvas.width = innerWidth;
-canvas.height = innerHeight / 2;
+canvas.height = innerHeight;
 function random(min, max) {
   return Math.floor(Math.random() * (max + 1 - min)) + min;
 }
@@ -55,3 +55,10 @@ function typingEffect(element, text, index = 0) {
 
 const name = document.querySelector("main #introduction .greeting .name");
 typingEffect(name, "Emanuel Queiroz");
+
+const  show_modal = document.getElementById("show_modal");
+const my_modal = document.getElementById("my_modal");
+show_modal.addEventListener("click", (event) => {
+  event.preventDefault();
+  my_modal.show()
+})
