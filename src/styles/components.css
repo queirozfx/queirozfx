@@ -180,25 +180,33 @@ main #introduction {
 #introduction > .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
   @media (min-width: 1024px) {
     grid-area: buttons;
     margin-left: 1.25rem;
+    justify-content: flex-start;
+    width: auto;
   }
 }
-.buttons a, button {
+
+.buttons a,
+.buttons button {
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 3.5rem;
-  width: auto;
   border-radius: 50px;
-  padding: 0.75rem;
-  transition: transform .5s;
+  padding: 0.75rem 1rem;
+  transition: transform 0.5s;
 }
-.buttons a:hover, button:hover {
+
+.buttons a:hover,
+button:hover {
   transform: scale(1.075);
 }
 .buttons .github {
@@ -214,6 +222,8 @@ main #introduction {
   background-color: color-mix(in srgb, var(--accent), #000000 70%);
   height: 3.5rem;
   width: 3.5rem;
+  flex-shrink: 0;
+  padding: 0;
 }
 .buttons a > i {
   font-size: 1.25rem;
@@ -320,6 +330,57 @@ main #introduction {
   margin-left: 0.5rem;
   border-left: 2px solid var(--accent);
   animation: fadeWithYmov 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+#my_modal {
+  background-color: color-mix(in srgb, #101010, transparent 10%);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--accent), #1e1e1e 50%);
+  border-radius: 15px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: rgba(31, 81, 255, 0.25) 0px 0px 50px;
+  margin: auto;
+}
+
+#my_modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+#contact_form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#contact_form label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+#contact_form input,
+#contact_form textarea {
+  background-color: #151515;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 0.75rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#contact_form input:focus,
+#contact_form textarea:focus {
+  border-color: var(--accent);
+}
+
+#contact_form textarea {
+  resize: vertical;
+  min-height: 100px;
 }
 
 @keyframes fadeIn {
