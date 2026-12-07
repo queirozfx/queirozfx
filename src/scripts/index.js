@@ -56,9 +56,27 @@ function typingEffect(element, text, index = 0) {
 const name = document.querySelector("main #introduction .greeting .name");
 typingEffect(name, "Emanuel Queiroz");
 
-const  show_modal = document.getElementById("show_modal");
+const show_modal = document.getElementById("show_modal");
 const my_modal = document.getElementById("my_modal");
+const close_modal = document.getElementById("close_modal");
+
 show_modal.addEventListener("click", (event) => {
   event.preventDefault();
-  my_modal.show()
-})
+  my_modal.showModal();
+});
+
+close_modal.addEventListener("click", () => {
+  my_modal.close();
+});
+
+my_modal.addEventListener("click", (event) => {
+  const rect = my_modal.getBoundingClientRect();
+  if (
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom
+  ) {
+    my_modal.close();
+  }
+});
